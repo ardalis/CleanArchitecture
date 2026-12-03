@@ -26,6 +26,7 @@ var papercut = builder.AddContainer("papercut", "jijiechen/papercut", "latest")
   });
 
 // Add the web project with the database connection
+// Path is resolved relative to the AppHost directory
 builder.AddDotnetProject("web", "../Clean.Architecture.Web/Clean.Architecture.Web.csproj")
   .WithReference(cleanArchDb)
   .WithEnvironment("ASPNETCORE_ENVIRONMENT", builder.Environment.EnvironmentName)
