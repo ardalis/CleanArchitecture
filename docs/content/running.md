@@ -27,7 +27,9 @@ The Aspire host starts:
 The console prints the Aspire dashboard URL, including a login token. The dashboard shows each resource's logs, traces, and metrics (the Web project exports telemetry through the ServiceDefaults project).
 
 > [!NOTE]
-> Running the app host requires the [Aspire CLI](https://learn.microsoft.com/dotnet/aspire/cli/overview), even for F5 and `dotnet run`. Since Aspire 17, app hosts are plain `Microsoft.NET.Sdk` projects that get the orchestrator and dashboard from the Aspire CLI bundle instead of from NuGet packages.
+> Starting with Aspire 17, a C# app host gets the orchestrator (DCP) and the dashboard from the [Aspire CLI](https://get.aspire.dev) bundle, and `dotnet run` and F5 hand off to the CLI. Install the Aspire CLI at the same version as the app host's `Aspire.Hosting.AppHost` package (17.0.0), or run `aspire update --self` to update an older one. An older CLI fails with "The --apphost option specified a project that does not exist."
+>
+> If you don't want a global CLI, set `<AspireCliInvocationMode>DnxPinned</AspireCliInvocationMode>` in the app host's `.csproj` (or pass `-p:AspireCliInvocationMode=DnxPinned` to `dotnet run`). The app host then runs the matching `Aspire.Cli` package through `dnx`, which ships with the .NET 10 SDK and later.
 
 To reset the database, stop the app, delete the `sqlserver` container (from the dashboard or with `docker rm`), and start again.
 
