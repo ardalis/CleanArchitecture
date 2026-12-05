@@ -93,7 +93,7 @@ jobs:
       - name: Upload Test Results
         if: always()
         continue-on-error: true  # an artifact-service outage shouldn't fail the build
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: test-results-${{ matrix.os }}-${{ matrix.configuration }}
           path: '**/TestResults/**/*.trx'
@@ -103,7 +103,7 @@ jobs:
       - name: Upload Coverage
         if: always()
         continue-on-error: true  # an artifact-service outage shouldn't fail the build
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-${{ matrix.os }}-${{ matrix.configuration }}
           path: '**/TestResults/**/coverage.cobertura.xml'
@@ -148,7 +148,7 @@ jobs:
       - name: Upload Test Results
         if: always()
         continue-on-error: true  # an artifact-service outage shouldn't fail the build
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: test-results-sample
           path: 'sample/**/TestResults/**/*.trx'
