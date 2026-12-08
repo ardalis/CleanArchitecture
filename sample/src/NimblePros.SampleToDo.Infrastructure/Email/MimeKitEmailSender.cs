@@ -12,7 +12,7 @@ public class MimeKitEmailSender(ILogger<MimeKitEmailSender> logger,
 
   public async Task SendEmailAsync(string to, string from, string subject, string body)
   {
-    _logger.LogWarning("Sending email to {to} from {from} with subject {subject} using {type}.", to, from, subject, ToString());
+    _logger.LogWarning("Sending email to {to} from {from} with subject {subject} using {type}.", to, from, subject, GetType().FullName);
 
     try
     {
@@ -20,7 +20,7 @@ public class MimeKitEmailSender(ILogger<MimeKitEmailSender> logger,
     using var client = new MailKit.Net.Smtp.SmtpClient();
     await client.ConnectAsync(_mailserverConfiguration.Hostname,
       _mailserverConfiguration.Port, false);
-    var message = new MimeMessage();
+    using var message = new MimeMessage();
     message.From.Add(new MailboxAddress(from, from));
     message.To.Add(new MailboxAddress(to, to));
     message.Subject = subject;
