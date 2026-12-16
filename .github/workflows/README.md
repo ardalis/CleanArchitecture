@@ -90,7 +90,7 @@ All workflows use:
     dotnet-quality: 'ga'
 ```
 
-**Note**: The SDK version is also pinned in `global.json` (`11.0.100`, `rollForward: latestMajor`).
+The minimum SDK version is set by `global.json` (`rollForward: latestMajor`).
 
 ---
 

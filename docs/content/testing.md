@@ -9,7 +9,7 @@ This page covers building and testing a solution generated from either template.
 
 ## Prerequisites
 
-- **.NET SDK**: template v12.x needs the .NET 11 SDK. `global.json` pins `11.0.100` with `rollForward: latestMajor` and `allowPrerelease: true`, so any newer SDK also works.
+- **.NET SDK** from the generated solution's `global.json`. Template v12.x targets .NET 11 and allows newer SDKs through `rollForward: latestMajor` and `allowPrerelease: true`.
 - **Docker** (optional): the functional tests run against SQL Server in a container when Docker can run Linux containers, and fall back to SQLite when it can't. The Aspire host also needs Docker.
 
 ## Build
